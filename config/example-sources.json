@@ -1,0 +1,4 @@
+{
+  "S1": "The tunnel uses AES-128-GCM with a 96-bit nonce and a 16-byte tag.",
+  "S2": "Session keys rotate every 300 seconds on the gateway."
+}
