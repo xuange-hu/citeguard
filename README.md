@@ -10,10 +10,22 @@ Grounding score = |claim tokens ∩ source tokens| / |claim tokens| after stopwo
 
 ```bash
 cd citeguard
-python -m pip install -e .
+python -m pip install "citeguard @ git+https://github.com/xuange-hu/citeguard@v1"
 python -m citeguard --answer config/example-answer.txt --sources config/example-sources.json
 python -m citeguard --answer config/example-answer.txt --sources config/example-sources.json --format json
 python -m citeguard --answer config/example-answer.txt --sources config/example-sources.json --threshold 0.5
+```
+
+第一条命令输出：
+
+```text
+citeguard report
+  sentences   : 3
+  citations   : 3
+  findings    : 1
+  [high    ] CG004 answer:3 numeric mismatch
+             evidence: S1 missing numbers 32 in `The tag is 32 bytes .`
+  note: lexical overlap is a cheap triage signal; semantic entailment requires a model review
 ```
 
 ## 输出
