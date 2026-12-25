@@ -75,3 +75,8 @@ def test_text_and_json_same_finding_ids(tmp_path):
     assert [f["rule"] for f in payload["findings"]] == [f.rule for f in report.sorted()]
     assert all(f.rule in render_text(report) for f in report.findings)
     assert not passes(report, "high")
+
+def test_missing_input_exits_two(tmp_path):
+    import importlib
+    cli = importlib.import_module("citeguard.__main__")
+    assert cli.main(['--answer', str(tmp_path / "missing-input"), '--sources', str(tmp_path / "missing-input")]) == 2
